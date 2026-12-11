@@ -8,6 +8,7 @@ export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
 export const ACCENTS = [
+  "orange",
   "blue",
   "emerald",
   "violet",
@@ -16,7 +17,7 @@ export const ACCENTS = [
   "teal",
 ] as const;
 export type AccentColor = (typeof ACCENTS)[number];
-export const DEFAULT_ACCENT: AccentColor = "blue";
+export const DEFAULT_ACCENT: AccentColor = "orange";
 
 export const TEXT_SIZES = ["small", "default", "large"] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -152,4 +153,4 @@ export function saveMotionPreference(motion: MotionPreference): void {
 }
 
 // Runs before first paint so the page never flashes the wrong theme, accent, text size or motion.
-export const THEME_INIT_SCRIPT = `(function(){try{var root=document.documentElement;var p=localStorage.getItem("${THEME_KEY}");var d=p==="dark"||(p!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);root.dataset.theme=d?"dark":"light";var a=localStorage.getItem("${ACCENT_KEY}");if(a==="emerald"||a==="violet"||a==="rose"||a==="amber"||a==="teal"){root.dataset.accent=a;}else{delete root.dataset.accent;}var s=localStorage.getItem("${TEXT_SIZE_KEY}");if(s==="small"||s==="large"){root.dataset.textSize=s;}else{delete root.dataset.textSize;}var m=localStorage.getItem("${MOTION_KEY}");if(m==="reduce"){root.dataset.motion="reduce";}else{delete root.dataset.motion;}}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var root=document.documentElement;var p=localStorage.getItem("${THEME_KEY}");var d=p==="dark"||(p!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);root.dataset.theme=d?"dark":"light";var a=localStorage.getItem("${ACCENT_KEY}");if(a==="blue"||a==="emerald"||a==="violet"||a==="rose"||a==="amber"||a==="teal"){root.dataset.accent=a;}else{delete root.dataset.accent;}var s=localStorage.getItem("${TEXT_SIZE_KEY}");if(s==="small"||s==="large"){root.dataset.textSize=s;}else{delete root.dataset.textSize;}var m=localStorage.getItem("${MOTION_KEY}");if(m==="reduce"){root.dataset.motion="reduce";}else{delete root.dataset.motion;}}catch(e){}})();`;

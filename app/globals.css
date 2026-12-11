@@ -6,23 +6,23 @@
    ========================================================== */
 :root {
   /* Page and surfaces */
-  --background: #f9fafb;
-  --foreground: #111827;
-  --surface: #ffffff;
-  --surface-muted: #f3f4f6;
-  --surface-hover: #f9fafb;
-  --border: #d1d5db;
-  --muted: #6b7280;
+  --background: #f4f1ea;
+  --foreground: #0b1220;
+  --surface: #fffdf8;
+  --surface-muted: #ece5d8;
+  --surface-hover: #f7f2e7;
+  --border: #ddd3c0;
+  --muted: #5f6b7a;
 
   /* Brand */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary: #f96d00;
+  --primary-hover: #dd5f00;
   --primary-foreground: #ffffff;
-  --primary-soft: #eff6ff;
-  --accent: #0f766e;
+  --primary-soft: #fff0e2;
+  --accent: #12233f;
 
   /* Secondary (dark button in light theme) */
-  --secondary: #111827;
+  --secondary: #0b1220;
   --secondary-hover: #000000;
   --secondary-foreground: #ffffff;
 
@@ -37,8 +37,8 @@
   --overlay: rgb(0 0 0 / 0.4);
 
   /* Always-dark panels (landing hero, auth side panel) */
-  --inverse: #111827;
-  --inverse-foreground: #f9fafb;
+  --inverse: #0b1220;
+  --inverse-foreground: #f4f1ea;
 }
 
 /* ---------- Theme: dark ---------- */
@@ -51,10 +51,10 @@
   --border: #374151;
   --muted: #9ca3af;
 
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
+  --primary: #ff8a2a;
+  --primary-hover: #f96d00;
   --primary-foreground: #ffffff;
-  --primary-soft: #172554;
+  --primary-soft: #3a2410;
   --accent: #5eead4;
 
   --secondary: #e5e7eb;
@@ -71,6 +71,7 @@
 }
 
 /* ---------- Accent colors: light theme ---------- */
+[data-accent="blue"] { --primary:#2563eb; --primary-hover:#1d4ed8; --primary-soft:#eff6ff; }
 [data-accent="emerald"] {
   --primary: #047857;
   --primary-hover: #065f46;
@@ -102,6 +103,7 @@
 }
 
 /* ---------- Accent colors: dark theme ---------- */
+[data-theme="dark"][data-accent="blue"] { --primary:#3b82f6; --primary-hover:#2563eb; --primary-soft:#172554; }
 [data-theme="dark"][data-accent="emerald"] {
   --primary: #34d399;
   --primary-hover: #10b981;

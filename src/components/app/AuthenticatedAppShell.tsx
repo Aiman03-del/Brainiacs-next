@@ -5,7 +5,12 @@ import type { KeyboardEvent, ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bot,
   BrainCircuit,
+  LayoutDashboard,
+  ListChecks,
+  MessageSquare,
+  PanelsTopLeft,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -98,13 +103,13 @@ export default function AuthenticatedAppShell({
     <div className="min-h-screen bg-background lg:flex">
       <TaskReminders userId={userId} enabled={settings.notify_task_reminders} />
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-surface px-3 py-4 transition-[width] duration-200 lg:flex ${collapsed ? "w-19" : "w-64"}`}
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#12233f] bg-[#0b1220] px-3 py-4 text-[#f4f1ea] transition-[width] duration-200 lg:flex ${collapsed ? "w-19" : "w-64"}`}
       >
         <div className={`mb-7 flex min-h-10 items-center ${collapsed ? "justify-center" : "justify-between px-2"}`}>
           <Link
             href="/dashboard"
             aria-label="Brainiacs dashboard"
-            className="flex min-w-0 items-center gap-2 rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex min-w-0 items-center gap-2 rounded-md text-[#f4f1ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <BrainCircuit aria-hidden="true" className="h-6 w-6 shrink-0 text-primary" />
             {!collapsed && <span className="truncate text-lg font-bold">Brainiacs</span>}
@@ -115,7 +120,7 @@ export default function AuthenticatedAppShell({
               onClick={() => setCollapsed(true)}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="rounded-md p-2 text-muted hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+              className="rounded-md p-2 text-[#f4f1ea]/60 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
             >
               <PanelLeftClose aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -128,16 +133,16 @@ export default function AuthenticatedAppShell({
             onClick={() => setCollapsed(false)}
             aria-label="Expand sidebar"
             title="Expand sidebar"
-            className="mb-4 self-center rounded-md p-2 text-muted hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+            className="mb-4 self-center rounded-md p-2 text-[#f4f1ea]/60 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
           >
             <PanelLeftOpen aria-hidden="true" className="h-4 w-4" />
           </button>
         )}
 
-        <AppNavigation collapsed={collapsed} />
+        <AppNavigation collapsed={collapsed} dark />
 
-        <div className={`mt-auto border-t border-border pt-3 ${collapsed ? "flex justify-center" : ""}`}>
-          <AccountMenu name={name} email={email} photoUrl={photoUrl} collapsed={collapsed} />
+        <div className={`mt-auto border-t border-white/10 pt-3 ${collapsed ? "flex justify-center" : ""}`}>
+          <AccountMenu name={name} email={email} photoUrl={photoUrl} collapsed={collapsed} dark />
         </div>
       </aside>
 
@@ -184,8 +189,39 @@ export default function AuthenticatedAppShell({
           </div>
         </header>
 
-        <main className="min-w-0 p-4 sm:p-6">{children}</main>
+        <main className="min-w-0 p-4 pb-24 sm:p-6 sm:pb-24 lg:pb-6">{children}</main>
       </div>
+
+      <nav
+        aria-label="Quick navigation"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#12233f] bg-[#0b1220] px-1 pb-[env(safe-area-inset-bottom)] text-[#f4f1ea] lg:hidden"
+      >
+        {[
+          { href: "/dashboard", label: "Home", icon: LayoutDashboard },
+          { href: "/dashboard/boards", label: "Boards", icon: PanelsTopLeft },
+          { href: "/dashboard/messenger", label: "Messages", icon: MessageSquare },
+          { href: "/dashboard/tasks", label: "Tasks", icon: ListChecks },
+          { href: "/dashboard/ai", label: "AI", icon: Bot },
+        ].map((item) => {
+          const active =
+            pathname === item.href ||
+            (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium focus-visible:outline-2 focus-visible:outline-primary ${
+                active ? "text-[#f96d00]" : "text-[#f4f1ea]/70"
+              }`}
+            >
+              <Icon aria-hidden="true" className="h-5 w-5" />
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
@@ -201,10 +237,10 @@ export default function AuthenticatedAppShell({
             aria-modal="true"
             aria-label="Application navigation"
             onKeyDown={handleDrawerKeyDown}
-            className="relative flex h-full w-80 max-w-[calc(100vw-3rem)] flex-col border-r border-border bg-surface px-4 py-4 shadow-xl"
+            className="relative flex h-full w-80 max-w-[calc(100vw-3rem)] flex-col border-r border-[#12233f] bg-[#0b1220] px-4 py-4 text-[#f4f1ea] shadow-xl"
           >
             <div className="mb-6 flex min-h-10 items-center justify-between">
-              <Link href="/dashboard" onClick={closeMobileNavigation} className="flex items-center gap-2 font-semibold text-foreground">
+              <Link href="/dashboard" onClick={closeMobileNavigation} className="flex items-center gap-2 font-semibold text-[#f4f1ea]">
                 <BrainCircuit aria-hidden="true" className="h-6 w-6 text-primary" />Brainiacs
               </Link>
               <button
@@ -212,14 +248,14 @@ export default function AuthenticatedAppShell({
                 type="button"
                 onClick={closeMobileNavigation}
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[#f4f1ea]/70 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>
             </div>
-            <AppNavigation mobile onNavigate={closeMobileNavigation} />
-            <div className="mt-auto border-t border-border pt-3">
-              <AccountMenu name={name} email={email} photoUrl={photoUrl} />
+            <AppNavigation mobile dark onNavigate={closeMobileNavigation} />
+            <div className="mt-auto border-t border-white/10 pt-3">
+              <AccountMenu name={name} email={email} photoUrl={photoUrl} dark />
             </div>
           </aside>
         </div>

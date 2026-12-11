@@ -17,6 +17,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Avatar from "@/components/Avatar";
+import AiSummaryCard from "@/components/dashboard/AiSummaryCard";
+import OnboardingChecklist from "@/components/dashboard/OnboardingChecklist";
 import { ACTIVITY_SELECT } from "@/components/activity/constants";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { createClient } from "@/lib/supabase/server";
@@ -186,6 +188,15 @@ async function DashboardContent({
     ),
   );
 
+  const teammateCount = new Set(boardMembers.map((member) => member.user_id)).size;
+  const aiSnapshot = [
+    `Boards: ${boards.map((board) => board.name).join(", ") || "none yet"}`,
+    `Open tasks shown: ${myTasks.map((task) => `${task.title} (${getDueLabel(task.due_at).label})`).join("; ") || "none"}`,
+    `Total tasks: ${taskCount}. Completed by me: ${completedCount}.`,
+    `Latest activity: ${activities.map((activity) => activity.message).join("; ") || "none"}`,
+    `Latest messages: ${recentConversations.map((message) => message.text || "attachment").join("; ") || "none"}`,
+  ].join("\n");
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -236,6 +247,13 @@ async function DashboardContent({
           icon={<ActivityIcon aria-hidden="true" className="h-4 w-4" />}
         />
       </section>
+
+      <OnboardingChecklist
+        hasBoard={boards.length > 0}
+        hasTask={taskCount > 0}
+        hasTeammate={teammateCount > 1}
+        hasMessage={messages.length > 0}
+      />
 
       <section aria-labelledby="quick-actions-title">
         <h2 id="quick-actions-title" className="mb-3 text-base font-semibold text-foreground">
@@ -424,21 +442,7 @@ async function DashboardContent({
             )}
           </section>
 
-          <section className="rounded-xl border border-border bg-surface p-4 sm:p-5" aria-labelledby="ai-help-title">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Bot aria-hidden="true" className="h-5 w-5" />
-            </span>
-            <h2 id="ai-help-title" className="mt-3 font-semibold text-foreground">Need help?</h2>
-            <p className="mt-1 text-sm leading-6 text-muted">
-              Ask Brainiacs AI to summarize, plan, or help with your work.
-            </p>
-            <Link
-              href="/dashboard/ai"
-              className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              Open AI Assistant <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </section>
+          <AiSummaryCard snapshot={aiSnapshot} />
 
           <section aria-labelledby="workspace-title">
             <div className="mb-3 flex items-center justify-between gap-3">

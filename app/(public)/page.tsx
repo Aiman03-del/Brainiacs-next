@@ -34,9 +34,9 @@ const features: { title: string; description: string; icon: LucideIcon }[] = [
     icon: LayoutDashboard,
   },
   {
-    title: "AI assistance",
+    title: "AI workspace summary",
     description:
-      "Get a hand brainstorming, drafting, or breaking a big task into steps.",
+      "One tap turns boards, tasks, and messages into a short English brief: what needs attention first, and the next best step.",
     icon: Bot,
   },
   {
@@ -49,8 +49,9 @@ const features: { title: string; description: string; icon: LucideIcon }[] = [
 
 const workflow: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: "Create or join a workspace",
-    description: "Set up a board for your team or join one you're invited to.",
+    title: "Set up in about 2 minutes",
+    description:
+      "Create a board, add a task, invite your team, send a message. A short checklist guides you, step by step.",
     icon: UsersRound,
   },
   {
@@ -64,8 +65,8 @@ const workflow: { title: string; description: string; icon: LucideIcon }[] = [
     icon: ListChecks,
   },
   {
-    title: "Use AI when you need it",
-    description: "Bring Brainiacs AI into the process when a little help goes far.",
+    title: "Start each day with an AI summary",
+    description: "Open your dashboard and let AI brief you on what needs attention first.",
     icon: Bot,
   },
 ];
@@ -89,8 +90,9 @@ export default async function HomePage() {
             Bring your team&apos;s work together.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-inverse-foreground/75 sm:text-lg sm:leading-8">
-            Brainiacs is a modern collaboration workspace for team conversations,
-            tasks, AI assistance, and the progress that connects them.
+            Brainiacs is a fast, mobile-first collaboration workspace for small
+            teams: conversations, tasks, an AI summary of your day, and clear
+            English notifications — without the heavy setup.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -118,7 +120,7 @@ export default async function HomePage() {
             )}
           </div>
           <p className="mt-5 text-xs text-inverse-foreground/60">
-            One shared place for the conversations and work that move teams forward.
+            Set up in about 2 minutes. Works fast on your phone, not just your desk.
           </p>
         </div>
       </section>

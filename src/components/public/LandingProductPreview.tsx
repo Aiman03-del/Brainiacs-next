@@ -40,7 +40,7 @@ export default function LandingProductPreview() {
           </div>
 
           <div className="grid min-h-[28rem] md:grid-cols-[12rem_minmax(0,1fr)]">
-            <aside className="hidden border-r bg-surface p-4 md:block">
+            <aside className="hidden border-r border-[#12233f] bg-[#0b1220] p-4 text-[#f4f1ea] md:block">
               <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
                   <LayoutDashboard aria-hidden="true" className="h-4 w-4" />
@@ -49,21 +49,21 @@ export default function LandingProductPreview() {
               </div>
               <div className="mt-7 space-y-5 text-xs">
                 <div>
-                  <p className="mb-2 font-semibold uppercase text-muted">Workspace</p>
-                  <p className="flex items-center gap-2 rounded-md bg-surface-muted px-2 py-2 font-medium text-foreground">
+                  <p className="mb-2 font-semibold uppercase text-[#f4f1ea]/50">Workspace</p>
+                  <p className="flex items-center gap-2 rounded-md bg-[#f96d00] px-2 py-2 font-medium text-white">
                     <MessageSquare aria-hidden="true" className="h-3.5 w-3.5" />
                     Channels
                   </p>
-                  <p className="mt-1 flex items-center gap-2 px-2 py-2 text-muted">
+                  <p className="mt-1 flex items-center gap-2 px-2 py-2 text-[#f4f1ea]/75">
                     <UsersRound aria-hidden="true" className="h-3.5 w-3.5" />
                     Team members
                   </p>
                 </div>
                 <div>
-                  <p className="mb-2 font-semibold uppercase text-muted">Channels</p>
-                  <p className="rounded-md px-2 py-2 text-muted"># product-launch</p>
-                  <p className="rounded-md px-2 py-2 text-muted"># research</p>
-                  <p className="rounded-md px-2 py-2 text-muted"># team-updates</p>
+                  <p className="mb-2 font-semibold uppercase text-[#f4f1ea]/50">Channels</p>
+                  <p className="rounded-md px-2 py-2 text-[#f4f1ea]/75"># product-launch</p>
+                  <p className="rounded-md px-2 py-2 text-[#f4f1ea]/75"># research</p>
+                  <p className="rounded-md px-2 py-2 text-[#f4f1ea]/75"># team-updates</p>
                 </div>
               </div>
             </aside>
@@ -138,11 +138,11 @@ export default function LandingProductPreview() {
                       Brainiacs AI
                     </div>
                     <p className="mt-3 rounded-lg bg-surface-muted p-3 text-xs leading-5 text-muted">
-                      Turn this launch plan into a short checklist for the team.
+                      AI summary: launch checklist is on track. Review onboarding needs attention first.
                     </p>
                     <p className="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
                       <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-                      Ready when you are
+                      Your daily brief, in seconds
                     </p>
                   </section>
 

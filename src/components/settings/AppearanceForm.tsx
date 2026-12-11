@@ -36,6 +36,7 @@ const options: {
 ];
 
 const accentOptions: Record<AccentColor, { label: string; color: string }> = {
+  orange: { label: "Orange", color: "#f96d00" },
   blue: { label: "Blue", color: "#2563eb" },
   emerald: { label: "Emerald", color: "#059669" },
   violet: { label: "Violet", color: "#7c3aed" },
@@ -137,7 +138,7 @@ export default function AppearanceForm() {
         <div
           role="radiogroup"
           aria-labelledby="accent-label"
-          className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6"
+          className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-7"
         >
           {ACCENTS.map((value) => {
             const { label, color } = accentOptions[value];

@@ -7,12 +7,14 @@ import { APP_NAVIGATION, findNavigationItem } from "@/lib/navigation";
 interface AppNavigationProps {
   collapsed?: boolean;
   mobile?: boolean;
+  dark?: boolean;
   onNavigate?: () => void;
 }
 
 export default function AppNavigation({
   collapsed = false,
   mobile = false,
+  dark = false,
   onNavigate,
 }: AppNavigationProps) {
   const pathname = usePathname();
@@ -27,7 +29,7 @@ export default function AppNavigation({
       {groups.map((group) => (
         <section key={group.label} aria-label={group.label}>
           {!collapsed && (
-            <h2 className="mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
+            <h2 className={`mb-2 px-3 text-xs font-semibold uppercase tracking-wide ${dark ? "text-[#f4f1ea]/50" : "text-muted"}`}>
               {group.label}
             </h2>
           )}
@@ -47,8 +49,12 @@ export default function AppNavigation({
                       collapsed ? "justify-center px-0" : ""
                     } ${
                       active
-                        ? "bg-surface-muted font-semibold text-foreground"
-                        : "text-muted hover:bg-surface-hover hover:text-foreground"
+                        ? dark
+                          ? "bg-[#f96d00] font-semibold text-white"
+                          : "bg-surface-muted font-semibold text-foreground"
+                        : dark
+                          ? "text-[#f4f1ea]/75 hover:bg-white/10 hover:text-white"
+                          : "text-muted hover:bg-surface-hover hover:text-foreground"
                     }`}
                   >
                     <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />

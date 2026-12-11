@@ -13,6 +13,7 @@ interface AccountMenuProps {
   email: string;
   photoUrl: string | null;
   collapsed?: boolean;
+  dark?: boolean;
 }
 
 const accountLinks = [
@@ -27,6 +28,7 @@ export default function AccountMenu({
   email,
   photoUrl,
   collapsed = false,
+  dark = false,
 }: AccountMenuProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -71,16 +73,16 @@ export default function AccountMenu({
         aria-expanded={open}
         aria-controls="account-navigation-menu"
         title={collapsed ? `Account: ${name}` : undefined}
-        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${activeHref === "/dashboard/profile" ? "bg-surface-muted" : ""} ${collapsed ? "justify-center" : ""}`}
+        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${dark ? "text-[#f4f1ea] hover:bg-white/10" : "text-foreground hover:bg-surface-hover"} ${activeHref === "/dashboard/profile" ? (dark ? "bg-white/10" : "bg-surface-muted") : ""} ${collapsed ? "justify-center" : ""}`}
       >
         <Avatar name={name} src={photoUrl} size={32} />
         {!collapsed && (
           <>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{name}</span>
-              <span className="block truncate text-xs text-muted">{email}</span>
+              <span className={`block truncate text-xs ${dark ? "text-[#f4f1ea]/60" : "text-muted"}`}>{email}</span>
             </span>
-            <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
+            <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 ${dark ? "text-[#f4f1ea]/60" : "text-muted"}`} />
           </>
         )}
       </button>
