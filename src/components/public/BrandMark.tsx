@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrainCircuit } from "lucide-react";
 
-export default function BrandMark() {
+export default function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <Link
       href="/"
@@ -11,7 +11,7 @@ export default function BrandMark() {
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <BrainCircuit aria-hidden="true" className="h-5 w-5" />
       </span>
-      <span className="text-lg font-bold text-foreground">Brainiacs</span>
+      <span className={`text-lg font-bold ${light ? "text-[#f4f1ea]" : "text-foreground"}`}>Brainiacs</span>
     </Link>
   );
 }

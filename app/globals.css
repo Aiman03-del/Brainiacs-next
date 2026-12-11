@@ -247,3 +247,73 @@ html[data-motion="reduce"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ---------- Homepage strong animations ---------- */
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(60px) rotate(2deg); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) rotate(0); filter: blur(0); }
+}
+.hero-word { display: inline-block; opacity: 0; animation: hero-word-in 900ms cubic-bezier(0.22,1,0.36,1) forwards; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.animate-float { animation: float-y 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-y 7.5s ease-in-out infinite; }
+.animate-float-delay { animation: float-y 6s ease-in-out 1.2s infinite; }
+
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0,0) scale(1); opacity: .55; }
+  50% { transform: translate(60px,-40px) scale(1.25); opacity: .85; }
+}
+.animate-glow { animation: glow-drift 9s ease-in-out infinite; }
+.animate-glow-2 { animation: glow-drift 12s ease-in-out -4s infinite reverse; }
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee-x 28s linear infinite; }
+.marquee-mask { mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-pan 6s ease-in-out infinite;
+}
+
+@keyframes progress-fill {
+  from { width: 0; }
+  to { width: 72%; }
+}
+.animate-progress { animation: progress-fill 1.8s cubic-bezier(0.22,1,0.36,1) .8s both; }
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(.7) translateY(24px); }
+  70% { transform: scale(1.04) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop { opacity: 0; animation: pop-in 800ms cubic-bezier(0.22,1,0.36,1) forwards; }
+
+@keyframes dot-grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 48px 48px; }
+}
+.dot-grid {
+  background-image: radial-gradient(circle, rgb(244 241 234 / .14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: dot-grid-drift 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .animate-float, .animate-float-slow, .animate-float-delay,
+  .animate-glow, .animate-glow-2, .animate-marquee, .animate-gradient,
+  .animate-progress, .animate-pop, .dot-grid {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
