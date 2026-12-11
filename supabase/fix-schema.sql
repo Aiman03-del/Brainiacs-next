@@ -265,9 +265,25 @@ begin
       and table_name in ('profiles','boards','board_members','columns','tasks','completed_tasks',
                          'activities','join_requests','messages','polls','poll_votes','user_settings')
       and not (table_name || '.' || column_name = any(expected))
+      -- never touch primary-key columns: DROP NOT NULL on a PK column
+      -- raises 42P16 and would abort the whole script
+      and not exists (
+        select 1
+        from pg_constraint con
+        join pg_class rel on rel.oid = con.conrelid
+        join pg_namespace n on n.oid = rel.relnamespace
+        join pg_attribute att on att.attrelid = rel.oid and att.attnum = any(con.conkey)
+        where n.nspname = 'public' and con.contype = 'p'
+          and rel.relname = information_schema.columns.table_name
+          and att.attname = information_schema.columns.column_name
+      )
   loop
-    execute format('alter table public.%I alter column %I drop not null', r.table_name, r.column_name);
-    raise notice 'dropped stray NOT NULL on %.%', r.table_name, r.column_name;
+    begin
+      execute format('alter table public.%I alter column %I drop not null', r.table_name, r.column_name);
+      raise notice 'dropped stray NOT NULL on %.%', r.table_name, r.column_name;
+    exception when others then
+      raise notice 'drop NOT NULL skipped for %.%: %', r.table_name, r.column_name, sqlerrm;
+    end;
   end loop;
 end $$;
 
@@ -284,7 +300,8 @@ begin
   loop
     begin
       execute format('alter table public.%I alter column %I drop not null', r.tbl, r.col);
-    exception when others then null;
+    exception when others then
+      raise notice 'drop NOT NULL skipped for %.%: %', r.tbl, r.col, sqlerrm;
     end;
   end loop;
 end $$;
@@ -305,7 +322,11 @@ begin
     where n.nspname = 'public' and con.contype = 'c'
       and rel.relname in ('boards','board_members','join_requests','user_settings')
   loop
-    execute format('alter table public.%I drop constraint %I', r.tbl, r.conname);
+    begin
+      execute format('alter table public.%I drop constraint %I', r.tbl, r.conname);
+    exception when others then
+      raise notice 'drop check constraint skipped for %.%: %', r.tbl, r.conname, sqlerrm;
+    end;
   end loop;
 end $$;
 
@@ -334,16 +355,16 @@ do $$
 begin
   begin alter table public.boards add constraint boards_visibility_check
     check (visibility in ('Public','Private'));
-  exception when duplicate_object then null; end;
+  exception when others then raise notice 'add check constraint skipped: %', sqlerrm; end;
   begin alter table public.board_members add constraint board_members_role_check
     check (role in ('owner','member'));
-  exception when duplicate_object then null; end;
+  exception when others then raise notice 'add check constraint skipped: %', sqlerrm; end;
   begin alter table public.join_requests add constraint join_requests_status_check
     check (status in ('pending','accepted','rejected'));
-  exception when duplicate_object then null; end;
+  exception when others then raise notice 'add check constraint skipped: %', sqlerrm; end;
   begin alter table public.user_settings add constraint user_settings_allow_invites_check
     check (allow_invites in ('everyone','nobody'));
-  exception when duplicate_object then null; end;
+  exception when others then raise notice 'add check constraint skipped: %', sqlerrm; end;
 end $$;
 
 -- ----------------------------------------------------------------------------
@@ -524,14 +545,30 @@ create trigger on_join_request_created
   for each row execute function public.check_invites_allowed();
 
 -- Indexes for the app's common filters
-create index if not exists idx_board_members_user   on public.board_members (user_id);
-create index if not exists idx_columns_board        on public.columns (board_id, position);
-create index if not exists idx_tasks_board          on public.tasks (board_id, column_id, position);
-create index if not exists idx_activities_board     on public.activities (board_id, created_at desc);
-create index if not exists idx_messages_board       on public.messages (board_id, created_at);
-create index if not exists idx_polls_board          on public.polls (board_id, created_at desc);
-create index if not exists idx_join_requests_recv   on public.join_requests (receiver_id, status);
-create index if not exists idx_completed_tasks_user on public.completed_tasks (user_id);
+do $$ begin
+  create index if not exists idx_board_members_user   on public.board_members (user_id);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_columns_board        on public.columns (board_id, position);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_tasks_board          on public.tasks (board_id, column_id, position);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_activities_board     on public.activities (board_id, created_at desc);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_messages_board       on public.messages (board_id, created_at);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_polls_board          on public.polls (board_id, created_at desc);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_join_requests_recv   on public.join_requests (receiver_id, status);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
+do $$ begin
+  create index if not exists idx_completed_tasks_user on public.completed_tasks (user_id);
+exception when others then raise notice 'create index skipped: %', sqlerrm; end $$;
 
 -- ----------------------------------------------------------------------------
 -- Leaderboard view (points = 10 per completed task; original formula unknown)
@@ -794,21 +831,49 @@ begin
                         'completed_tasks','activities','join_requests','messages',
                         'polls','poll_votes','user_settings')
   loop
-    execute format('drop policy if exists %I on public.%I', r.policyname, r.tablename);
+    begin
+      execute format('drop policy if exists %I on public.%I', r.policyname, r.tablename);
+    exception when others then
+      raise notice 'drop policy skipped for %.%: %', r.tablename, r.policyname, sqlerrm;
+    end;
   end loop;
 end $$;
-alter table public.profiles        enable row level security;
-alter table public.boards          enable row level security;
-alter table public.board_members   enable row level security;
-alter table public.columns         enable row level security;
-alter table public.tasks           enable row level security;
-alter table public.completed_tasks enable row level security;
-alter table public.activities      enable row level security;
-alter table public.join_requests   enable row level security;
-alter table public.messages        enable row level security;
-alter table public.polls           enable row level security;
-alter table public.poll_votes      enable row level security;
-alter table public.user_settings   enable row level security;
+do $$ begin
+  alter table public.profiles        enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.boards          enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.board_members   enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.columns         enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.tasks           enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.completed_tasks enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.activities      enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.join_requests   enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.messages        enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.polls           enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.poll_votes      enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.user_settings   enable row level security;
+exception when others then raise notice 'enable RLS skipped: %', sqlerrm; end $$;
 
 -- profiles: any signed-in user can view (member search, avatars, leaderboard);
 -- only self can insert/update. No direct delete (account-delete API only).
@@ -979,13 +1044,27 @@ grant select on public.leaderboard to authenticated;
 -- ActivityFeed, InvitesBell). REPLICA IDENTITY FULL so DELETE events carry
 -- old row data the client filters on.
 -- ----------------------------------------------------------------------------
-alter table public.messages      replica identity full;
-alter table public.polls         replica identity full;
-alter table public.poll_votes    replica identity full;
-alter table public.columns       replica identity full;
-alter table public.tasks         replica identity full;
-alter table public.activities    replica identity full;
-alter table public.join_requests replica identity full;
+do $$ begin
+  alter table public.messages      replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.polls         replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.poll_votes    replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.columns       replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.tasks         replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.activities    replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
+do $$ begin
+  alter table public.join_requests replica identity full;
+exception when others then raise notice 'replica identity skipped: %', sqlerrm; end $$;
 
 do $$
 declare t text;
@@ -996,7 +1075,11 @@ begin
       select 1 from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t
     ) then
-      execute format('alter publication supabase_realtime add table public.%I', t);
+      begin
+        execute format('alter publication supabase_realtime add table public.%I', t);
+      exception when others then
+        raise notice 'realtime add skipped for %: %', t, sqlerrm;
+      end;
     end if;
   end loop;
 end $$;
