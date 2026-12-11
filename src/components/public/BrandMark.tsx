@@ -15,6 +15,7 @@ export default function BrandMark({ light = false }: { light?: boolean }) {
           width={1009}
           height={486}
           priority
+          unoptimized
           className="h-6 w-auto"
         />
       </span>
