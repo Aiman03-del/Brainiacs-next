@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const assets = [
   ["logo-mark.png.b64", "public/brand/logo-mark.png"],
+  ["logo-light.png.b64", "public/brand/logo-light.png"],
   ["icon.png.b64", "app/icon.png"],
   ["apple-icon.png.b64", "app/apple-icon.png"],
   ["favicon.ico.b64", "app/favicon.ico"],

@@ -111,8 +111,7 @@ export default function AuthenticatedAppShell({
             aria-label="Brainiacs dashboard"
             className="flex min-w-0 items-center gap-2 rounded-md text-[#f4f1ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span className="flex h-9 shrink-0 items-center justify-center rounded-lg bg-[#f4f1ea] px-1.5"><Image src="/brand/logo-mark.png" alt="" unoptimized width={1009} height={486} className="h-6 w-auto" /></span>
-            {!collapsed && <span className="truncate text-lg font-bold">Brainiacs</span>}
+            <Image src="/brand/logo-light.png" alt="" unoptimized width={1009} height={486} className="h-8 w-auto shrink-0" />
           </Link>
           {!collapsed && (
             <button
@@ -161,7 +160,7 @@ export default function AuthenticatedAppShell({
               <Menu aria-hidden="true" className="h-5 w-5" />
             </button>
             <Link href="/dashboard" aria-label="Brainiacs dashboard" className="flex min-w-0 items-center gap-2 lg:hidden">
-              <span className="flex h-9 shrink-0 items-center justify-center rounded-lg bg-[#f4f1ea] px-1.5"><Image src="/brand/logo-mark.png" alt="" unoptimized width={1009} height={486} className="h-6 w-auto" /></span>
+              <Image src="/brand/logo-mark.png" alt="" unoptimized width={1009} height={486} className="h-7 w-auto shrink-0" />
               <span className="max-w-36 truncate font-semibold text-foreground">
                 {activeItem?.label ?? "Workspace"}
               </span>
@@ -240,8 +239,8 @@ export default function AuthenticatedAppShell({
             className="relative flex h-full w-80 max-w-[calc(100vw-3rem)] flex-col border-r border-[#12233f] bg-[#0b1220] px-4 py-4 text-[#f4f1ea] shadow-xl"
           >
             <div className="mb-6 flex min-h-10 items-center justify-between">
-              <Link href="/dashboard" onClick={closeMobileNavigation} className="flex items-center gap-2 font-semibold text-[#f4f1ea]">
-                <span className="flex h-9 shrink-0 items-center justify-center rounded-lg bg-[#f4f1ea] px-1.5"><Image src="/brand/logo-mark.png" alt="" unoptimized width={1009} height={486} className="h-6 w-auto" /></span>Brainiacs
+              <Link href="/dashboard" onClick={closeMobileNavigation} aria-label="Brainiacs dashboard" className="flex items-center gap-2 font-semibold text-[#f4f1ea]">
+                <Image src="/brand/logo-light.png" alt="" unoptimized width={1009} height={486} className="h-8 w-auto shrink-0" />
               </Link>
               <button
                 ref={closeButtonRef}
