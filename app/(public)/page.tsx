@@ -89,11 +89,11 @@ export default async function HomePage() {
                 Build&nbsp;Smarter.
               </span>
             </h1>
-            <p className="hero-word mt-6 max-w-xl text-base leading-7 text-[#f4f1ea]/75 sm:text-lg sm:leading-8" style={{ animationDelay: "420ms" }}>
+            <p className="hero-enter mt-6 max-w-xl text-base leading-7 text-[#f4f1ea]/75 sm:text-lg sm:leading-8" style={{ animationDelay: "420ms" }}>
               The AI-powered workspace for teams to manage tasks, collaborate in
               real time, and unlock insights — all in one place.
             </p>
-            <div className="hero-word mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "560ms" }}>
+            <div className="hero-enter mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "560ms" }}>
               <Link href={entryHref} className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#f96d00] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_36px_-8px_rgba(249,109,0,.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff7d1a] hover:shadow-[0_18px_44px_-8px_rgba(249,109,0,.85)] active:translate-y-0">
                 {entryLabel}
                 <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -108,14 +108,14 @@ export default async function HomePage() {
                 </Link>
               )}
             </div>
-            <ul className="hero-word mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#f4f1ea]/70" style={{ animationDelay: "700ms" }}>
+            <ul className="hero-enter mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#f4f1ea]/70" style={{ animationDelay: "700ms" }}>
               {["Free to start", "No credit card required", "Set up in about 2 minutes"].map((t) => (
                 <li key={t} className="flex items-center gap-1.5">
                   <Check aria-hidden className="h-4 w-4 text-[#f96d00]" /> {t}
                 </li>
               ))}
             </ul>
-            <div className="hero-word mt-8 flex items-center gap-4" style={{ animationDelay: "840ms" }}>
+            <div className="hero-enter mt-8 flex items-center gap-4" style={{ animationDelay: "840ms" }}>
               <AvatarStack dark />
               <p className="text-sm text-[#f4f1ea]/70">
                 Built for small teams<br className="sm:hidden" /> that move fast.
@@ -202,7 +202,7 @@ export default async function HomePage() {
             </div>
 
             {/* Floating badge */}
-            <div className="animate-pop absolute -left-3 top-6 sm:-left-8" style={{ animationDelay: "950ms" }}>
+            <div className="animate-pop absolute -left-2 -top-8 sm:-left-8" style={{ animationDelay: "950ms" }}>
               <div className="animate-float-delay flex items-center gap-2.5 rounded-2xl border border-[#f4f1ea]/15 bg-[#101c33]/95 px-4 py-3 shadow-2xl backdrop-blur">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f96d00] text-white"><Bot aria-hidden className="h-5 w-5" /></span>
                 <span className="text-xs leading-4"><span className="block font-bold">AI brief ready</span><span className="text-[#f4f1ea]/65">3 things need attention</span></span>
