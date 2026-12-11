@@ -71,10 +71,7 @@ export default async function HomePage() {
     <div className="overflow-x-clip bg-[#0b1220] text-[#f4f1ea]">
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="dot-grid absolute inset-0 opacity-60" />
-        <div aria-hidden className="animate-glow absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#f96d00]/25 blur-[110px]" />
-        <div aria-hidden className="animate-glow-2 absolute -left-40 top-64 h-[24rem] w-[24rem] rounded-full bg-[#2563eb]/20 blur-[110px]" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b1220] to-transparent" />
+        <div aria-hidden className="dot-grid absolute inset-0 opacity-35" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pb-28 lg:pt-20">
           <div>
@@ -85,7 +82,7 @@ export default async function HomePage() {
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
               <span className="hero-word" style={{ animationDelay: "100ms" }}>Think&nbsp;Faster.</span>
               <br />
-              <span className="hero-word animate-gradient bg-gradient-to-r from-[#f4f1ea] via-[#ffb27a] to-[#f96d00] bg-clip-text text-transparent" style={{ animationDelay: "260ms" }}>
+              <span className="hero-word text-[#f96d00]" style={{ animationDelay: "260ms" }}>
                 Build&nbsp;Smarter.
               </span>
             </h1>
@@ -94,7 +91,7 @@ export default async function HomePage() {
               real time, and unlock insights — all in one place.
             </p>
             <div className="hero-enter mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "560ms" }}>
-              <Link href={entryHref} className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#f96d00] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_36px_-8px_rgba(249,109,0,.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff7d1a] hover:shadow-[0_18px_44px_-8px_rgba(249,109,0,.85)] active:translate-y-0">
+              <Link href={entryHref} className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-xl bg-[#f96d00] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_-10px_rgba(0,0,0,.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ff7d1a] hover:shadow-[0_16px_36px_-12px_rgba(0,0,0,.7)] active:translate-y-0">
                 {entryLabel}
                 <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
               </Link>
@@ -139,7 +136,7 @@ export default async function HomePage() {
                     <p className="text-2xl font-extrabold text-[#f96d00]"><CountUp value={72} suffix="%" /></p>
                   </div>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#ece5d8]">
-                    <div className="animate-progress h-full rounded-full bg-gradient-to-r from-[#f96d00] to-[#ffb27a]" />
+                    <div className="animate-progress h-full rounded-full bg-[#f96d00]" />
                   </div>
                   <p className="mt-2 text-xs text-[#5f6b7a]">8 of 11 tasks complete · sample workspace</p>
 
@@ -173,7 +170,7 @@ export default async function HomePage() {
             </Tilt>
 
             {/* Phone mockup */}
-            <div className="animate-pop absolute -bottom-10 -right-2 hidden w-44 rotate-6 sm:block lg:-right-6 lg:w-52" style={{ animationDelay: "700ms" }}>
+            <div className="animate-pop absolute -bottom-14 -right-2 hidden w-40 rotate-6 sm:block lg:-right-8 lg:w-48" style={{ animationDelay: "700ms" }}>
               <div className="animate-float rounded-[1.8rem] border border-[#f4f1ea]/20 bg-[#0b1220] p-2 shadow-[0_32px_70px_-18px_rgba(0,0,0,.85)]">
                 <div className="rounded-[1.45rem] bg-[#fffdf8] p-3.5 text-[#0b1220]">
                   <p className="text-center text-xs font-extrabold">Tasks &amp; Chat</p>
@@ -250,7 +247,6 @@ export default async function HomePage() {
           {/* Stats band */}
           <Reveal variant="zoom" className="mt-14">
             <div className="relative overflow-hidden rounded-3xl bg-[#0b1220] px-6 py-10 text-[#f4f1ea] sm:px-10">
-              <div aria-hidden className="animate-glow absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#f96d00]/30 blur-[80px]" />
               <div className="relative grid grid-cols-2 gap-8 text-center lg:grid-cols-4">
                 {[
                   { value: 2, suffix: " min", label: "to set up your workspace" },
@@ -276,8 +272,7 @@ export default async function HomePage() {
 
       {/* ================= WORKFLOW ================= */}
       <section className="relative overflow-hidden py-20 sm:py-24">
-        <div aria-hidden className="dot-grid absolute inset-0 opacity-40" />
-        <div aria-hidden className="animate-glow-2 absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-[#f96d00]/20 blur-[100px]" />
+        <div aria-hidden className="dot-grid absolute inset-0 opacity-25" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-wider text-[#f96d00]">How it works</p>
@@ -287,7 +282,7 @@ export default async function HomePage() {
             <div aria-hidden className="absolute left-0 right-0 top-10 hidden border-t-2 border-dashed border-[#f4f1ea]/15 lg:block" />
             {workflow.map((step, i) => (
               <Reveal key={step.title} delay={i * 160}>
-                <li className="group relative h-full rounded-3xl border border-[#f4f1ea]/12 bg-[#101c33] p-6 transition-all duration-500 hover:-translate-y-2 hover:border-[#f96d00]/60 hover:shadow-[0_28px_50px_-20px_rgba(249,109,0,.45)]">
+                <li className="group relative h-full rounded-3xl border border-[#f4f1ea]/12 bg-[#101c33] p-6 transition-all duration-500 hover:-translate-y-2 hover:border-[#f96d00]/60 hover:shadow-[0_28px_50px_-20px_rgba(0,0,0,.65)]">
                   <div className="flex items-center justify-between">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f96d00] text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
                       <step.icon aria-hidden className="h-6 w-6" />
@@ -339,11 +334,10 @@ export default async function HomePage() {
 
       {/* ================= FINAL CTA ================= */}
       <section className="relative overflow-hidden py-20 sm:py-28">
-        <div aria-hidden className="animate-gradient absolute inset-0 bg-gradient-to-br from-[#0b1220] via-[#16294d] to-[#3a1c05]" />
-        <div aria-hidden className="dot-grid absolute inset-0 opacity-50" />
-        <div aria-hidden className="animate-glow absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#f96d00]/30 blur-[100px]" />
+        <div aria-hidden className="absolute inset-0 bg-[#0e1930]" />
+        <div aria-hidden className="dot-grid absolute inset-0 opacity-30" />
         <Reveal variant="zoom" className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <span className="animate-float mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[#f96d00] text-white shadow-[0_20px_44px_-12px_rgba(249,109,0,.8)]">
+          <span className="animate-float mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[#f96d00] text-white shadow-[0_18px_36px_-14px_rgba(0,0,0,.7)]">
             <LayoutDashboard aria-hidden className="h-8 w-8" />
           </span>
           <h2 className="mt-8 text-4xl font-extrabold tracking-tight sm:text-6xl">Bring your team&apos;s<br />work together.</h2>
@@ -351,7 +345,7 @@ export default async function HomePage() {
             Boards, chat, and an AI brief for your day — set up in about 2 minutes, free to start.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={entryHref} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#f96d00] px-8 py-4 text-sm font-bold text-white shadow-[0_16px_40px_-10px_rgba(249,109,0,.8)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff7d1a]">
+            <Link href={entryHref} className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#f96d00] px-8 py-4 text-sm font-bold text-white shadow-[0_14px_32px_-12px_rgba(0,0,0,.65)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff7d1a]">
               {entryLabel} <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
             <Link href="/about" className="inline-flex items-center justify-center rounded-xl border border-[#f4f1ea]/30 px-8 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:bg-[#f4f1ea]/10">
