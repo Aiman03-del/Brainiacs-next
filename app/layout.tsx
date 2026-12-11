@@ -21,6 +21,17 @@ export const metadata: Metadata = {
   },
   description:
     "Plan work on Kanban boards, chat with your team, run polls and stay on top of tasks in one place.",
+  openGraph: {
+    title: "Brainiacs - Team Collaboration",
+    description:
+      "Plan work on Kanban boards, chat with your team, run polls and stay on top of tasks in one place.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Brainiacs - Team Collaboration",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
