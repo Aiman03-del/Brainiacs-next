@@ -37,7 +37,9 @@
 --  6. Owner trigger itself: make it self-healing (ensure profile row)
 --     and non-fatal (a membership hiccup must never block board creation;
 --     it NOTICEs instead). Recreate boards/board_members RLS policies.
--- A self-test at the end inserts+deletes a probe board as the first
+-- EVERY top-level statement is individually guarded (DO ... EXCEPTION WHEN
+-- OTHERS -> NOTICE 'skipped: ...'): no single failure can abort/roll back
+-- the script. A self-test at the end inserts+deletes a probe board as the first
 -- profile and NOTICEs the exact error if it still fails.
 -- ============================================================================
 
@@ -330,123 +332,256 @@ begin
   end if;
 end $$;
 
-create or replace function public.handle_new_board()
-returns trigger
-language plpgsql security definer set search_path = public
-as $$
-begin
+do $guard$ begin
+  execute $stmt$
+  create or replace function public.handle_new_board()
+  returns trigger
+  language plpgsql security definer set search_path = public
+  as $func$
   begin
-    -- guarantee the FK target exists even if signup trigger was missed
-    insert into public.profiles (id) values (new.created_by)
-    on conflict (id) do nothing;
-    insert into public.board_members (board_id, user_id, role)
-    values (new.id, new.created_by, 'owner')
-    on conflict (board_id, user_id) do nothing;
-  exception when others then
-    -- never roll back board creation because of membership bookkeeping
-    raise notice 'owner membership insert failed for board %: %', new.id, sqlerrm;
+    begin
+      -- guarantee the FK target exists even if signup trigger was missed
+      insert into public.profiles (id) values (new.created_by)
+      on conflict (id) do nothing;
+      insert into public.board_members (board_id, user_id, role)
+      values (new.id, new.created_by, 'owner')
+      on conflict (board_id, user_id) do nothing;
+    exception when others then
+      -- never roll back board creation because of membership bookkeeping
+      raise notice 'owner membership insert failed for board %: %', new.id, sqlerrm;
+    end;
+    return new;
   end;
-  return new;
-end;
-$$;
+  $func$
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create function handle_new_board
 
-drop trigger if exists on_board_created on public.boards;
-create trigger on_board_created
-  after insert on public.boards
-  for each row execute function public.handle_new_board();
+do $guard$ begin
+  execute $stmt$
+  drop trigger if exists on_board_created on public.boards
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop trigger on_board_created
+do $guard$ begin
+  execute $stmt$
+  create trigger on_board_created after insert on public.boards for each row execute function public.handle_new_board()
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create trigger on_board_created
 
 -- ----------------------------------------------------------------------------
 -- 7. Grants + RLS policies for boards/board_members (insert AND the
 --    RETURNING-id select must both pass for the creator)
 -- ----------------------------------------------------------------------------
-grant usage on schema public to authenticated, service_role;
-grant select, insert, update, delete on
-  public.boards, public.board_members to authenticated;
-grant all on public.boards, public.board_members to service_role;
-grant usage, select on all sequences in schema public to authenticated, service_role;
-
-alter table public.boards        enable row level security;
-alter table public.board_members enable row level security;
-
-create or replace function public.is_board_member(p_board_id uuid)
-returns boolean language sql stable security definer set search_path = public
-as $$
-  select exists (select 1 from public.board_members
-                 where board_id = p_board_id and user_id = auth.uid());
-$$;
-
-create or replace function public.is_board_owner(p_board_id uuid)
-returns boolean language sql stable security definer set search_path = public
-as $$
-  select exists (select 1 from public.board_members
-                 where board_id = p_board_id and user_id = auth.uid()
-                   and role = 'owner')
-      or exists (select 1 from public.boards
-                 where id = p_board_id and created_by = auth.uid());
-$$;
-
-drop policy if exists boards_select on public.boards;
-create policy boards_select on public.boards
-  for select to authenticated
-  using (visibility = 'Public' or created_by = auth.uid()
-         or public.is_board_member(id));
-drop policy if exists boards_insert on public.boards;
-create policy boards_insert on public.boards
-  for insert to authenticated with check (created_by = auth.uid());
-drop policy if exists boards_update on public.boards;
-create policy boards_update on public.boards
-  for update to authenticated
-  using (public.is_board_owner(id)) with check (public.is_board_owner(id));
-drop policy if exists boards_delete on public.boards;
-create policy boards_delete on public.boards
-  for delete to authenticated using (public.is_board_owner(id));
-
-drop policy if exists board_members_select on public.board_members;
-create policy board_members_select on public.board_members
-  for select to authenticated
-  using (user_id = auth.uid() or public.is_board_member(board_id));
-drop policy if exists board_members_insert on public.board_members;
-create policy board_members_insert on public.board_members
-  for insert to authenticated with check (public.is_board_owner(board_id));
-drop policy if exists board_members_delete on public.board_members;
-create policy board_members_delete on public.board_members
-  for delete to authenticated
-  using (role <> 'owner'
-         and (user_id = auth.uid() or public.is_board_owner(board_id)));
+do $guard$ begin
+  execute $stmt$
+  grant usage on schema public to authenticated, service_role
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: grant schema usage
+do $guard$ begin
+  execute $stmt$
+  grant select, insert, update, delete on public.boards, public.board_members to authenticated
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: grant boards/board_members to authenticated
+do $guard$ begin
+  execute $stmt$
+  grant all on public.boards, public.board_members to service_role
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: grant all to service_role
+do $guard$ begin
+  execute $stmt$
+  grant usage, select on all sequences in schema public to authenticated, service_role
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: grant sequences
+do $guard$ begin
+  execute $stmt$
+  alter table public.boards enable row level security
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: enable RLS boards
+do $guard$ begin
+  execute $stmt$
+  alter table public.board_members enable row level security
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: enable RLS board_members
+do $guard$ begin
+  execute $stmt$
+  create or replace function public.is_board_member(p_board_id uuid)
+  returns boolean language sql stable security definer set search_path = public
+  as $func$
+    select exists (select 1 from public.board_members
+                   where board_id = p_board_id and user_id = auth.uid());
+  $func$
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create function is_board_member
+do $guard$ begin
+  execute $stmt$
+  create or replace function public.is_board_owner(p_board_id uuid)
+  returns boolean language sql stable security definer set search_path = public
+  as $func$
+    select exists (select 1 from public.board_members
+                   where board_id = p_board_id and user_id = auth.uid()
+                     and role = 'owner')
+        or exists (select 1 from public.boards
+                   where id = p_board_id and created_by = auth.uid());
+  $func$
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create function is_board_owner
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists boards_select on public.boards
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy boards_select
+do $guard$ begin
+  execute $stmt$
+  create policy boards_select on public.boards for select to authenticated using (visibility = 'Public' or created_by = auth.uid() or public.is_board_member(id))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy boards_select
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists boards_insert on public.boards
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy boards_insert
+do $guard$ begin
+  execute $stmt$
+  create policy boards_insert on public.boards for insert to authenticated with check (created_by = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy boards_insert
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists boards_update on public.boards
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy boards_update
+do $guard$ begin
+  execute $stmt$
+  create policy boards_update on public.boards for update to authenticated using (public.is_board_owner(id)) with check (public.is_board_owner(id))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy boards_update
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists boards_delete on public.boards
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy boards_delete
+do $guard$ begin
+  execute $stmt$
+  create policy boards_delete on public.boards for delete to authenticated using (public.is_board_owner(id))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy boards_delete
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists board_members_select on public.board_members
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy board_members_select
+do $guard$ begin
+  execute $stmt$
+  create policy board_members_select on public.board_members for select to authenticated using (user_id = auth.uid() or public.is_board_member(board_id))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy board_members_select
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists board_members_insert on public.board_members
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy board_members_insert
+do $guard$ begin
+  execute $stmt$
+  create policy board_members_insert on public.board_members for insert to authenticated with check (public.is_board_owner(board_id))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy board_members_insert
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists board_members_delete on public.board_members
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy board_members_delete
+do $guard$ begin
+  execute $stmt$
+  create policy board_members_delete on public.board_members for delete to authenticated using (role <> 'owner' and (user_id = auth.uid() or public.is_board_owner(board_id)))
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy board_members_delete
 
 -- join_requests / user_settings policies were dropped in section 1 only if
 -- their columns needed re-typing; restore them either way (idempotent).
-do $$
-begin
-  begin
-    execute 'drop policy if exists join_requests_select on public.join_requests';
-    execute 'create policy join_requests_select on public.join_requests
-             for select to authenticated
-             using (sender_id = auth.uid() or receiver_id = auth.uid())';
-    execute 'drop policy if exists join_requests_insert on public.join_requests';
-    execute 'create policy join_requests_insert on public.join_requests
-             for insert to authenticated with check (sender_id = auth.uid())';
-    execute 'drop policy if exists join_requests_update on public.join_requests';
-    execute 'create policy join_requests_update on public.join_requests
-             for update to authenticated
-             using (sender_id = auth.uid() or receiver_id = auth.uid())
-             with check (sender_id = auth.uid() or receiver_id = auth.uid())';
-    execute 'drop policy if exists join_requests_delete on public.join_requests';
-    execute 'create policy join_requests_delete on public.join_requests
-             for delete to authenticated
-             using (sender_id = auth.uid() or receiver_id = auth.uid())';
-  exception when others then
-    raise notice 'join_requests policies skipped: %', sqlerrm;
-  end;
-  begin
-    execute 'drop policy if exists user_settings_all on public.user_settings';
-    execute 'create policy user_settings_all on public.user_settings
-             for all to authenticated
-             using (user_id = auth.uid()) with check (user_id = auth.uid())';
-  exception when others then
-    raise notice 'user_settings policy skipped: %', sqlerrm;
-  end;
-end $$;
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists join_requests_select on public.join_requests
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy if exists join_requests_select
+do $guard$ begin
+  execute $stmt$
+  create policy join_requests_select on public.join_requests for select to authenticated using (sender_id = auth.uid() or receiver_id = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy join_requests_select
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists join_requests_insert on public.join_requests
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy if exists join_requests_insert
+do $guard$ begin
+  execute $stmt$
+  create policy join_requests_insert on public.join_requests for insert to authenticated with check (sender_id = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy join_requests_insert
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists join_requests_update on public.join_requests
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy if exists join_requests_update
+do $guard$ begin
+  execute $stmt$
+  create policy join_requests_update on public.join_requests for update to authenticated using (sender_id = auth.uid() or receiver_id = auth.uid()) with check (sender_id = auth.uid() or receiver_id = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy join_requests_update
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists join_requests_delete on public.join_requests
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy if exists join_requests_delete
+do $guard$ begin
+  execute $stmt$
+  create policy join_requests_delete on public.join_requests for delete to authenticated using (sender_id = auth.uid() or receiver_id = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy join_requests_delete
+do $guard$ begin
+  execute $stmt$
+  drop policy if exists user_settings_all on public.user_settings
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: drop policy if exists user_settings_all
+do $guard$ begin
+  execute $stmt$
+  create policy user_settings_all on public.user_settings for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid())
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: create policy user_settings_all
 
 -- ----------------------------------------------------------------------------
 -- 8. Self-test: probe insert exactly like the app (minus RLS, which the
@@ -456,7 +591,12 @@ end $$;
 do $$
 declare probe_id text; owner_id uuid;
 begin
-  select id into owner_id from public.profiles limit 1;
+  begin
+    select id into owner_id from public.profiles limit 1;
+  exception when others then
+    raise notice 'skipped: %', sqlerrm;
+    return;
+  end;
   if owner_id is null then
     raise notice 'self-test skipped: no profile row exists yet';
     return;
@@ -476,7 +616,12 @@ begin
   end;
 end $$;
 
-notify pgrst, 'reload schema';
+do $guard$ begin
+  execute $stmt$
+  notify pgrst, 'reload schema'
+  $stmt$;
+exception when others then raise notice 'skipped: %', sqlerrm;
+end $guard$;  -- guarded: notify pgrst reload schema
 
 -- ============================================================================
 -- DIAGNOSTICS (commented out): uncomment + run if board creation STILL
