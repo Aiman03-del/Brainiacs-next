@@ -4,6 +4,8 @@ import { UIProviders } from "@/components/ui/UIProviders";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
+const APP_VERSION = "1.0.1";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-app-version={APP_VERSION}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
