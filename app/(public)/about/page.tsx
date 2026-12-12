@@ -4,8 +4,16 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Brainiacs is a team collaboration app that keeps planning, talking and tracking progress in a single place.",
-  alternates: { canonical: "/about" },
-  openGraph: { title: "About | Brainiacs", url: "/about" },
+  alternates: { canonical: "https://brainiacs-next.vercel.app/about" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "About | Brainiacs",
+    url: "https://brainiacs-next.vercel.app/about",
+    siteName: "Brainiacs",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "https://brainiacs-next.vercel.app/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
+  },
 };
 
 export default function AboutPage() {

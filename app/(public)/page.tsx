@@ -14,12 +14,17 @@ export const metadata: Metadata = {
   title: "Think Faster. Build Smarter.",
   description:
     "Brainiacs is the AI-powered workspace for small teams: tasks, real-time chat, and a daily AI summary — set up in about 2 minutes.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "https://brainiacs-next.vercel.app/" },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Think Faster. Build Smarter. | Brainiacs",
     description:
       "Brainiacs is the AI-powered workspace for small teams: tasks, real-time chat, and a daily AI summary — set up in about 2 minutes.",
-    url: "/",
+    url: "https://brainiacs-next.vercel.app/",
+    siteName: "Brainiacs",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "https://brainiacs-next.vercel.app/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
   },
 };
 

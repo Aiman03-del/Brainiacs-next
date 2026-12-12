@@ -4,8 +4,16 @@ export const metadata: Metadata = {
   title: "FAQ",
   description:
     "Answers about Brainiacs boards, invites, points, privacy and getting started with your team workspace.",
-  alternates: { canonical: "/faq" },
-  openGraph: { title: "FAQ | Brainiacs", url: "/faq" },
+  alternates: { canonical: "https://brainiacs-next.vercel.app/faq" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "FAQ | Brainiacs",
+    url: "https://brainiacs-next.vercel.app/faq",
+    siteName: "Brainiacs",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "https://brainiacs-next.vercel.app/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
+  },
 };
 
 const FAQS = [

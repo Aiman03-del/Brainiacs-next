@@ -6,8 +6,16 @@ export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Brainiacs pricing: start free with up to 3 boards, then Pro and Team plans for unlimited boards and AI features.",
-  alternates: { canonical: "/pricing" },
-  openGraph: { title: "Pricing | Brainiacs", url: "/pricing" },
+  alternates: { canonical: "https://brainiacs-next.vercel.app/pricing" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    title: "Pricing | Brainiacs",
+    url: "https://brainiacs-next.vercel.app/pricing",
+    siteName: "Brainiacs",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "https://brainiacs-next.vercel.app/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
+  },
 };
 
 const PLANS = [
