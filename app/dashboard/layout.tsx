@@ -3,6 +3,12 @@ import { createClient } from "@/lib/supabase/server";
 import { DEFAULT_USER_SETTINGS, type UserSettings } from "@/lib/settings";
 import AuthenticatedAppShell from "@/components/app/AuthenticatedAppShell";
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardLayout({
   children,

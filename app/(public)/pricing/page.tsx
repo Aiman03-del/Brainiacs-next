@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
-export const metadata = { title: "Pricing" };
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "Brainiacs pricing: start free with up to 3 boards, then Pro and Team plans for unlimited boards and AI features.",
+  alternates: { canonical: "/pricing" },
+  openGraph: { title: "Pricing | Brainiacs", url: "/pricing" },
+};
 
 const PLANS = [
   {

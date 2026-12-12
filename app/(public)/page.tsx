@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   title: "Think Faster. Build Smarter.",
   description:
     "Brainiacs is the AI-powered workspace for small teams: tasks, real-time chat, and a daily AI summary — set up in about 2 minutes.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Think Faster. Build Smarter. | Brainiacs",
+    description:
+      "Brainiacs is the AI-powered workspace for small teams: tasks, real-time chat, and a daily AI summary — set up in about 2 minutes.",
+    url: "/",
+  },
 };
 
 const features: { title: string; description: string; icon: LucideIcon }[] = [

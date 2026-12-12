@@ -1,4 +1,12 @@
-export const metadata = { title: "About" };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Brainiacs is a team collaboration app that keeps planning, talking and tracking progress in a single place.",
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About | Brainiacs", url: "/about" },
+};
 
 export default function AboutPage() {
   return (

@@ -1,4 +1,12 @@
-export const metadata = { title: "FAQ" };
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "FAQ",
+  description:
+    "Answers about Brainiacs boards, invites, points, privacy and getting started with your team workspace.",
+  alternates: { canonical: "/faq" },
+  openGraph: { title: "FAQ | Brainiacs", url: "/faq" },
+};
 
 const FAQS = [
   {

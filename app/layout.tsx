@@ -16,22 +16,32 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://brainiacs-next.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Brainiacs - Team Collaboration",
     template: "%s | Brainiacs",
   },
   description:
     "Plan work on Kanban boards, chat with your team, run polls and stay on top of tasks in one place.",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     title: "Brainiacs - Team Collaboration",
     description:
       "Plan work on Kanban boards, chat with your team, run polls and stay on top of tasks in one place.",
+    url: SITE_URL,
+    siteName: "Brainiacs",
+    type: "website",
+    locale: "en_US",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Brainiacs" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Brainiacs - Team Collaboration",
+    description:
+      "Plan work on Kanban boards, chat with your team, run polls and stay on top of tasks in one place.",
     images: ["/og-image.png"],
   },
 };
@@ -53,4 +63,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
 
