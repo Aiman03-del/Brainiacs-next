@@ -64,6 +64,7 @@ export default function TaskReminders({ userId, enabled }: TaskRemindersProps) {
     let cancelled = false;
 
     const check = () => {
+      if (document.hidden) return;
       const now = Date.now();
       const reminded = readReminded(userId);
       let changed = false;
@@ -100,6 +101,7 @@ export default function TaskReminders({ userId, enabled }: TaskRemindersProps) {
     };
 
     const load = async () => {
+      if (document.hidden) return;
       try {
         const { data: memberships } = await supabase
           .from("board_members")
@@ -149,11 +151,16 @@ export default function TaskReminders({ userId, enabled }: TaskRemindersProps) {
     load();
     const checkTimer = setInterval(check, CHECK_INTERVAL_MS);
     const loadTimer = setInterval(load, REFETCH_INTERVAL_MS);
+    const onVisibilityChange = () => {
+      if (!document.hidden) void load();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       cancelled = true;
       clearInterval(checkTimer);
       clearInterval(loadTimer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [enabled, userId, router]);
 
